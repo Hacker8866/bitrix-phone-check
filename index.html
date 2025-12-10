@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Telefon tekshirish</title>
+</head>
+<body>
+    <h2>Mijozni tekshirish</h2>
+
+    <input id="phone" type="text" placeholder="Telefon raqam">
+    <button onclick="check()">Tekshirish</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function check() {
+            const phone = document.getElementById("phone").value;
+
+            let res = await fetch(`/api/check?phone=${phone}`);
+            let data = await res.json();
+
+            document.getElementById("result").innerText = data.message;
+        }
+    </script>
+</body>
+</html>
